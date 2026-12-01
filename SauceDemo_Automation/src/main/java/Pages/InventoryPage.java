@@ -4,6 +4,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class InventoryPage {
@@ -33,6 +34,8 @@ public class InventoryPage {
     private By pdpDesc = By.className("inventory_details_desc");
     private By pdpPrice = By.className("inventory_details_price");
     private By pdpImage = By.className("inventory_details_img");
+    private By pdpAddToCartButton = By.id("add-to-cart");
+    private By backToProductsButton = By.id("back-to-products");
 
     // Header & Listing Checks
     public boolean isAppLogoDisplayed() {
@@ -62,6 +65,19 @@ public class InventoryPage {
 
     public List<WebElement> getInventoryItems() {
         return driver.findElements(inventoryItems);
+    }
+
+    public List<String> getProductNames() {
+        List<String> names = new ArrayList<>();
+
+        List<WebElement> items = getInventoryItems();
+
+        for (WebElement item : items) {
+            String name = item.findElement(itemName).getText();
+            names.add(name);
+        }
+
+        return names;
     }
 
     private WebElement findProductCardByName(String productName) {
@@ -99,6 +115,10 @@ public class InventoryPage {
         card.findElement(By.tagName("button")).click();
     }
 
+    public void clickBackToProducts() {
+        driver.findElement(backToProductsButton).click();
+    }
+
     public String getProductButtonTextByName(String productName) {
         WebElement card = findProductCardByName(productName);
         return card.findElement(By.tagName("button")).getText().trim();
@@ -126,5 +146,17 @@ public class InventoryPage {
 
     public String getPdpImageSrc() {
         return driver.findElement(pdpImage).getAttribute("src");
+    }
+
+    public boolean isPdpImageDisplayed() {
+        return driver.findElement(pdpImage).isDisplayed();
+    }
+
+    public boolean isPdpAddToCartButtonDisplayed() {
+        return driver.findElement(pdpAddToCartButton).isDisplayed();
+    }
+
+    public boolean isBackToProductsButtonDisplayed() {
+        return driver.findElement(backToProductsButton).isDisplayed();
     }
 }

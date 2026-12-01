@@ -119,4 +119,44 @@ public class InventoryTest extends BaseTest {
         Assert.assertEquals(inventoryPage.getProductButtonTextByName(targetProduct), "Remove",
                 "Button text should change to 'Remove' after adding product to cart");
     }
+
+    // TC_SD_PDP_001
+    @Test(priority = 8)
+    public void verifyRequiredPdpElementsDisplayed() {
+        inventoryPage.clickProductName("Sauce Labs Backpack");
+
+        Assert.assertTrue(inventoryPage.isPdpImageDisplayed());
+        Assert.assertFalse(inventoryPage.getPdpName().isEmpty());
+        Assert.assertFalse(inventoryPage.getPdpDescription().isEmpty());
+        Assert.assertFalse(inventoryPage.getPdpPrice().isEmpty());
+        Assert.assertTrue(inventoryPage.isPdpAddToCartButtonDisplayed());
+        Assert.assertTrue(inventoryPage.isBackToProductsButtonDisplayed());
+        Assert.assertTrue(inventoryPage.isMenuButtonDisplayed());
+        Assert.assertTrue(inventoryPage.isCartIconDisplayed());
+    }
+
+    // TC_SD_PDP_003
+    @Test(priority = 10)
+    public void verifyAllProductsOpenTheirCorrectPdp() {
+
+        List<String> productNames = inventoryPage.getProductNames();
+
+        for (String productName : productNames) {
+
+            String expectedDesc = inventoryPage.getProductDescriptionByName(productName);
+            String expectedPrice = inventoryPage.getProductPriceByName(productName);
+            String expectedImgSrc = inventoryPage.getProductImageSrcByName(productName);
+
+            inventoryPage.clickProductName(productName);
+
+            Assert.assertEquals(inventoryPage.getPdpName(), productName);
+            Assert.assertEquals(inventoryPage.getPdpDescription(), expectedDesc);
+            Assert.assertEquals(inventoryPage.getPdpPrice(), expectedPrice);
+            Assert.assertEquals(inventoryPage.getPdpImageSrc(), expectedImgSrc);
+
+            inventoryPage.clickBackToProducts();
+        }
+    }
+
+
 }
