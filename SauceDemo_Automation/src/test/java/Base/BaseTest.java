@@ -1,5 +1,6 @@
 package Base;
 
+import Pages.InventoryPage;
 import Pages.LoginPage;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
@@ -20,6 +21,13 @@ public class BaseTest {
     @BeforeMethod
     public void openLoginPage() {
         driver.get("https://www.saucedemo.com/");
+    }
+
+    public InventoryPage loginAsStandardUser() {
+        loginPage.enterUsername("standard_user");
+        loginPage.enterPassword("secret_sauce");
+        loginPage.clickLoginButton();
+        return new InventoryPage(driver);
     }
 
     @AfterClass

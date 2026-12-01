@@ -25,8 +25,9 @@ private By LoginButton= By.id("login-button");
         driver.findElement(passwordField).sendKeys(password);
     }
 
-    public void clickLoginButton(){
+    public InventoryPage clickLoginButton(){
         driver.findElement(LoginButton).click();
+        return new InventoryPage(driver);
 
     }
     public String getErrorMessage() {
