@@ -17,6 +17,7 @@ public class InventoryPage {
     // Header & Listing Locators
     private By appLogo = By.className("app_logo");
     private By menuButton = By.id("react-burger-menu-btn");
+    private By logoutLink = By.id("logout_sidebar_link"); //ADDED BY SAMA
     private By cartIcon = By.className("shopping_cart_link");
     private By cartBadge = By.className("shopping_cart_badge");
     private By pageTitle = By.className("title");
@@ -158,5 +159,14 @@ public class InventoryPage {
 
     public boolean isBackToProductsButtonDisplayed() {
         return driver.findElement(backToProductsButton).isDisplayed();
+    }
+
+
+    public void clickMenuButton() {
+        driver.findElement(menuButton).click(); //added by SAMA
+    }
+
+    public void clickLogout() {
+        driver.findElement(logoutLink).click(); //added by SAMA
     }
 }

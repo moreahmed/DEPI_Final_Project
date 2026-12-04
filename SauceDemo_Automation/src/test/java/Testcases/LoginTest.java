@@ -2,7 +2,7 @@ package Testcases;
 import Base.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.Test;
-
+import Pages.InventoryPage;
 
 public class LoginTest extends BaseTest {
     // TC_SD_AUTH_002
@@ -115,5 +115,27 @@ public class LoginTest extends BaseTest {
 
         Assert.assertEquals(actualResult, expectedResult);
     }
+
+    // TC_SD_AUTH_023 - Logout successfully
+    @Test(priority = 9)
+    public void logoutSuccessfully() {
+
+        // Login
+        loginPage.enterUsername("standard_user");
+        loginPage.enterPassword("secret_sauce");
+        loginPage.clickLoginButton();
+
+        // Logout
+        InventoryPage inventoryPage = new InventoryPage(driver);
+        inventoryPage.clickMenuButton();
+        inventoryPage.clickLogout();
+
+        // Validation
+        String expectedResult = "https://www.saucedemo.com/";
+        String actualResult = driver.getCurrentUrl();
+
+        Assert.assertEquals(actualResult, expectedResult);
+    }
+
 
 }
