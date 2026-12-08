@@ -13,6 +13,7 @@ public class CartPage {
     private By itemName = By.className("inventory_item_name");
     private By removeButton = By.cssSelector(".item_pricebar button");
     private By continueShoppingButton = By.id("continue-shopping");
+    private By checkoutButton = By.id("checkout");
     
     public CartPage(WebDriver driver) {
         this.driver = driver;
@@ -32,5 +33,8 @@ public class CartPage {
 
     public void clickContinueShoppingButton() {
         driver.findElement(continueShoppingButton).click();
+    }
+    public void clickCheckoutButton() {
+        driver.findElement(checkoutButton).click();
     }
 }
