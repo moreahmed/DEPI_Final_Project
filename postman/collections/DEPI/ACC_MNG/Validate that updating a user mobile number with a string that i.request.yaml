@@ -1,0 +1,13 @@
+$kind: http-request
+name: Validate that updating a user mobile number with a string that includes non-digits characters returns a failure response
+url: https://automationexercise.com/api/updateAccount
+method: PUT
+body:
+  type: urlencoded
+  content:
+    email: depitest129@gmail.com
+    password: test1234
+    mobile_number: ABC
+settings: {}
+examples: .resources/Validate that updating a user mobile number with a string that i.resources/examples
+order: 14000

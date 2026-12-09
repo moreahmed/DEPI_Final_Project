@@ -1,0 +1,15 @@
+$kind: http-request
+name: Validate that updating a user birth with a future date returns a failure response
+url: https://automationexercise.com/api/updateAccount
+method: PUT
+body:
+  type: urlencoded
+  content:
+    email: depitest129@gmail.com
+    password: test1234
+    birth_date: "15"
+    birth_month: "5"
+    birth_year: "2099"
+settings: {}
+examples: .resources/Validate that updating a user birth with a future date returns a.resources/examples
+order: 12000

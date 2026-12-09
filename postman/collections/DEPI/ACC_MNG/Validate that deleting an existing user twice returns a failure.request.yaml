@@ -1,0 +1,12 @@
+$kind: http-request
+name: Validate that deleting an existing user twice returns a failure response
+url: https://automationexercise.com/api/deleteAccount
+method: DELETE
+body:
+  type: urlencoded
+  content:
+    email: depitest129@gmail.com
+    password: test1234
+settings: {}
+examples: .resources/Validate that deleting an existing user twice returns a failure.resources/examples
+order: 6000

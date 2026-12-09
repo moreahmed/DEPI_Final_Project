@@ -1,0 +1,30 @@
+$kind: http-example
+name: Validate that updating a user with no input data provided returns a failure response
+request:
+  url: https://automationexercise.com/api/updateAccount
+  method: PUT
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    :status: "200"
+    date: Mon, 23 Nov 2026 16:18:24 GMT
+    content-type: text/html; charset=utf-8
+    vary: Accept,Cookie,Accept-Encoding
+    referrer-policy: same-origin
+    x-frame-options: DENY
+    x-content-type-options: nosniff
+    allow: PUT, OPTIONS
+    x-powered-by: Phusion Passenger(R) 6.2.2
+    status: 200 OK
+    nel: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+    server: cloudflare
+    cf-cache-status: DYNAMIC
+    report-to: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=ebc1olqyamZ5HK%2FH%2FEWb2uAkt0FAzr420vxGTR7gMQ%2B2bXzxyDi9iG7LIwqBm3ZieGe%2BMUQM8ZSzLfmTEyCvMDyV1pCI3M8GBp4Qmobc3%2BgPW411YvRDRJ5lWFah4agazpvTJabznp9O"}]}'
+    content-encoding: br
+    cf-ray: a5f17d50fead4c4a-MXP
+    alt-svc: h3=":443"; ma=86400
+  body:
+    type: text
+    content: '{"responseCode": 400, "message": "Bad request, email parameter is missing in PUT request."}'
+order: 1000

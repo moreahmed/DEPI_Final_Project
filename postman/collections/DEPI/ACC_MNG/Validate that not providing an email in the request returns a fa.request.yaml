@@ -1,0 +1,11 @@
+$kind: http-request
+name: Validate that not providing an email in the request returns a failure response
+url: https://automationexercise.com/api/deleteAccount
+method: DELETE
+body:
+  type: urlencoded
+  content:
+    password: test
+settings: {}
+examples: .resources/Validate that not providing an email in the request returns a fa.resources/examples
+order: 4000

@@ -1,0 +1,36 @@
+$kind: http-example
+name: Validate that updating a user zipcode with a string that includes non-digit characters returns a failure response
+request:
+  url: https://automationexercise.com/api/updateAccount
+  method: PUT
+  body:
+    type: urlencoded
+    content:
+      email: depitest129@gmail.com
+      password: test1234
+      zipcode: ABC
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    :status: "200"
+    date: Mon, 23 Nov 2026 17:06:03 GMT
+    content-type: text/html; charset=utf-8
+    content-length: "49"
+    vary: Accept,Cookie
+    referrer-policy: same-origin
+    x-frame-options: DENY
+    x-content-type-options: nosniff
+    allow: OPTIONS, PUT
+    x-powered-by: Phusion Passenger(R) 6.2.2
+    status: 200 OK
+    server: cloudflare
+    cf-cache-status: DYNAMIC
+    report-to: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=21H0abDdcLUFp%2B7E7XSD4XT4Xz673jVCHf%2Fw7ZdSUxcnTSXD6QXPgYkZVaW8%2FdZfH920rfBi1%2BDSS0vQ0YcecD0LEjQ0tORGXA7UmFtUnq5O%2F5HdCJVhrHM6mdkgXgzFJ3XnvMBeiBp4"}]}'
+    nel: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+    cf-ray: a5f1c319ac8d9985-MXP
+    alt-svc: h3=":443"; ma=86400
+  body:
+    type: text
+    content: '{"responseCode": 200, "message": "User updated!"}'
+order: 1000

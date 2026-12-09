@@ -1,0 +1,38 @@
+$kind: http-example
+name: Validate that updating a user birth with a future date returns a failure response
+request:
+  url: https://automationexercise.com/api/updateAccount
+  method: PUT
+  body:
+    type: urlencoded
+    content:
+      email: depitest129@gmail.com
+      password: test1234
+      birth_date: "15"
+      birth_month: "5"
+      birth_year: "2099"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    :status: "200"
+    date: Mon, 23 Nov 2026 16:56:55 GMT
+    content-type: text/html; charset=utf-8
+    content-length: "49"
+    vary: Accept,Cookie
+    referrer-policy: same-origin
+    x-frame-options: DENY
+    x-content-type-options: nosniff
+    allow: PUT, OPTIONS
+    x-powered-by: Phusion Passenger(R) 6.2.2
+    status: 200 OK
+    server: cloudflare
+    cf-cache-status: DYNAMIC
+    report-to: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=9qO5eQmjXhNicm2uMZ96rRfAZjKizrRFbdr%2BkRQ59kQZlND12lFOqtrNoafGimMVFeVqy4X3SOOYggzYfKzTQZGAx0UOrzrPuvMaFKP3nc4RwpaPCHcvGieaxKqdmXwT9l9%2FzgkyIsY9"}]}'
+    nel: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+    cf-ray: a5f1b5c16f8be5d9-ZRH
+    alt-svc: h3=":443"; ma=86400
+  body:
+    type: text
+    content: '{"responseCode": 200, "message": "User updated!"}'
+order: 1000

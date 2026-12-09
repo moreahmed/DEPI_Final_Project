@@ -1,0 +1,50 @@
+$kind: http-example
+name: Validate that updating a user with full input data provided returns a success response
+request:
+  url: https://automationexercise.com/api/updateAccount
+  method: PUT
+  body:
+    type: urlencoded
+    content:
+      email: depitest129@gmail.com
+      password: test1234
+      name: Test User
+      title: Mr
+      birth_date: "15"
+      birth_month: "5"
+      birth_year: "1995"
+      firstname: Test
+      lastname: User
+      company: Test Company
+      address1: 123 Test Street
+      address2: Apartment 2
+      country: Egypt
+      zipcode: "12345"
+      state: Giza
+      city: Dokki
+      mobile_number: "1234567890"
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    :status: "200"
+    date: Mon, 23 Nov 2026 16:16:32 GMT
+    content-type: text/html; charset=utf-8
+    content-length: "49"
+    vary: Accept,Cookie
+    referrer-policy: same-origin
+    x-frame-options: DENY
+    x-content-type-options: nosniff
+    allow: OPTIONS, PUT
+    x-powered-by: Phusion Passenger(R) 6.2.2
+    status: 200 OK
+    server: cloudflare
+    cf-cache-status: DYNAMIC
+    report-to: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=y73hj2cxO5tNu7hdBFlqLtPSAmqJ0pheLlfcyXr8%2FfmXxFbaPwkoVkwikfUGth3kj4YybNhQmB%2FwhVj04fivwoNk5oAgAoaAZ0ayIk3488kdnHhx3cApVw4ZxiCpudfGDz8cxsXS6e5%2F"}]}'
+    nel: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+    cf-ray: a5f17a983fa9eddc-MXP
+    alt-svc: h3=":443"; ma=86400
+  body:
+    type: text
+    content: '{"responseCode": 200, "message": "User updated!"}'
+order: 1000

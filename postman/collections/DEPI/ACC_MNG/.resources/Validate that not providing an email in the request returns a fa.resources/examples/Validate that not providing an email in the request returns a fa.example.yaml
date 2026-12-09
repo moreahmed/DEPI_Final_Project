@@ -1,0 +1,34 @@
+$kind: http-example
+name: Validate that not providing an email in the request returns a failure response
+request:
+  url: https://automationexercise.com/api/deleteAccount
+  method: DELETE
+  body:
+    type: urlencoded
+    content:
+      password: test
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    :status: "200"
+    date: Mon, 23 Nov 2026 16:12:30 GMT
+    content-type: text/html; charset=utf-8
+    vary: Accept,Cookie,Accept-Encoding
+    referrer-policy: same-origin
+    x-frame-options: DENY
+    x-content-type-options: nosniff
+    allow: DELETE, OPTIONS
+    x-powered-by: Phusion Passenger(R) 6.2.2
+    status: 200 OK
+    nel: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+    server: cloudflare
+    cf-cache-status: DYNAMIC
+    report-to: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=OfO3edAj9mIa8FVnASGdRE9WsX9WAJlCShjHSmh4kaJP7yxo%2FSSGdKrB7hpWEbGSeDic8UJn6PflPvtmkP72yj1n7U3lZWToCopLnGeX0P9La%2FUvHikpQ9p0fqFHrpXX33qTJvm7Y05R"}]}'
+    content-encoding: br
+    cf-ray: a5f174ad996b3cd2-MRS
+    alt-svc: h3=":443"; ma=86400
+  body:
+    type: text
+    content: '{"responseCode": 400, "message": "Bad request, email parameter is missing in DELETE request."}'
+order: 1000

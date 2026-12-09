@@ -1,0 +1,36 @@
+$kind: http-example
+name: Validate that updating a non-existing email returns a failure response
+request:
+  url: https://automationexercise.com/api/updateAccount
+  method: PUT
+  body:
+    type: urlencoded
+    content:
+      email: nothere@gmail.com
+      password: test
+      name: Test User
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    :status: "200"
+    date: Mon, 23 Nov 2026 16:21:41 GMT
+    content-type: text/html; charset=utf-8
+    vary: Accept,Cookie
+    referrer-policy: same-origin
+    x-frame-options: DENY
+    x-content-type-options: nosniff
+    allow: PUT, OPTIONS
+    x-powered-by: Phusion Passenger(R) 6.2.2
+    status: 200 OK
+    server: cloudflare
+    cf-cache-status: DYNAMIC
+    report-to: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=BHTgpvGS8zAnFewuHuYiR2QSxj3%2B46yDYcCORNWp4WEOkMr5nzWZXN6%2FsMr7nL7KF0alUX4SV5eTjKtRh2h1%2FGHkoz%2FxX7n8xcRKW6yopsu4hpCHY%2BQUoUw2UVlS6c2%2F9jqcCC%2BndrE7"}]}'
+    nel: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+    content-encoding: br
+    cf-ray: a5f182216a1a99e1-ZRH
+    alt-svc: h3=":443"; ma=86400
+  body:
+    type: text
+    content: '{"responseCode": 404, "message": "Account not found!"}'
+order: 1000

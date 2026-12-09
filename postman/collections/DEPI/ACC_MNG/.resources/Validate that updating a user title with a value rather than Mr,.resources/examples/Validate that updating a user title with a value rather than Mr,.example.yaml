@@ -1,0 +1,36 @@
+$kind: http-example
+name: Validate that updating a user title with a value rather than Mr, Mrs, Miss returns a failure response
+request:
+  url: https://automationexercise.com/api/updateAccount
+  method: PUT
+  body:
+    type: urlencoded
+    content:
+      email: depitest129@gmail.com
+      password: test1234
+      title: Dr
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    :status: "200"
+    date: Mon, 23 Nov 2026 16:23:10 GMT
+    content-type: text/html; charset=utf-8
+    content-length: "49"
+    vary: Accept,Cookie
+    referrer-policy: same-origin
+    x-frame-options: DENY
+    x-content-type-options: nosniff
+    allow: PUT, OPTIONS
+    x-powered-by: Phusion Passenger(R) 6.2.2
+    status: 200 OK
+    server: cloudflare
+    cf-cache-status: DYNAMIC
+    report-to: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=agNxXCy7yMftc9qoM6GephEzW12qQpMKuu3Gt60Yjc1FUq7I1I8Gu7U%2B%2B6qgHHQhTtQ4RE9w2vpJCPur%2B8pIcSMnsbcIRZT%2B4phhP9RFbY7pfwHFeNh0%2BmoaResQLBX1dxxhpBGxen5I"}]}'
+    nel: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+    cf-ray: a5f1844bbf1bbbf3-ZRH
+    alt-svc: h3=":443"; ma=86400
+  body:
+    type: text
+    content: '{"responseCode": 200, "message": "User updated!"}'
+order: 1000

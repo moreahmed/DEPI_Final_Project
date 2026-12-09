@@ -1,0 +1,35 @@
+$kind: http-example
+name: Validate that deleting an existing user returns a success response
+request:
+  url: https://automationexercise.com/api/deleteAccount
+  method: DELETE
+  body:
+    type: urlencoded
+    content:
+      email: depitest129@gmail.com
+      password: test1234
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    :status: "200"
+    date: Mon, 23 Nov 2026 14:07:33 GMT
+    content-type: text/html; charset=utf-8
+    vary: Accept,Cookie
+    referrer-policy: same-origin
+    x-frame-options: DENY
+    x-content-type-options: nosniff
+    allow: OPTIONS, DELETE
+    x-powered-by: Phusion Passenger(R) 6.2.2
+    status: 200 OK
+    server: cloudflare
+    cf-cache-status: DYNAMIC
+    report-to: '{"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=Ei7Km4OU9DdiEayp3FcspJifilWx4k9cSgoT0hQv5a8MfL23vd6GYTgf4EmO5Jtp61xaTiLJbNlMsxfoHV5kcRBSUeS%2FqF5G5CbP2ssCKLmLdiPspa0LU5i3tg%2F2D49CHrBGI0Oi05zo"}]}'
+    nel: '{"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}'
+    content-encoding: br
+    cf-ray: a5f0bda3fc43d153-ZRH
+    alt-svc: h3=":443"; ma=86400
+  body:
+    type: text
+    content: '{"responseCode": 200, "message": "Account deleted!"}'
+order: 1000
