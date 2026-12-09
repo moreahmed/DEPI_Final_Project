@@ -2,7 +2,6 @@ package Testcases;
 
 import Base.BaseTest;
 import Pages.InventoryPage;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
@@ -36,9 +35,9 @@ public class InventoryTest extends BaseTest {
         Assert.assertFalse(items.isEmpty(), "Inventory list should not be empty");
 
         for (WebElement item : items) {
-            String name = item.findElement(By.className("inventory_item_name")).getText().trim();
-            String desc = item.findElement(By.className("inventory_item_desc")).getText().trim();
-            String price = item.findElement(By.className("inventory_item_price")).getText().trim();
+            String name = inventoryPage.getItemName(item);
+            String desc = inventoryPage.getItemDescription(item);
+            String price = inventoryPage.getItemPrice(item);
 
             Assert.assertFalse(name.isEmpty(), "Product name should not be empty");
             Assert.assertFalse(desc.isEmpty(), "Product description should not be empty for: " + name);
@@ -59,10 +58,7 @@ public class InventoryTest extends BaseTest {
 
         Assert.assertTrue(driver.getCurrentUrl().contains("inventory-item.html"),
                 "URL should navigate to Product Details Page");
-        Assert.assertEquals(inventoryPage.getPdpName(), targetProduct);
-        Assert.assertEquals(inventoryPage.getPdpDescription(), expectedDesc);
-        Assert.assertEquals(inventoryPage.getPdpPrice(), expectedPrice);
-        Assert.assertEquals(inventoryPage.getPdpImageSrc(), expectedImgSrc);
+        assertPdpMatchesExpected(targetProduct, expectedDesc, expectedPrice, expectedImgSrc);
     }
 
     // TC_SD_PLP_004
@@ -77,10 +73,7 @@ public class InventoryTest extends BaseTest {
 
         Assert.assertTrue(driver.getCurrentUrl().contains("inventory-item.html"),
                 "URL should navigate to Product Details Page");
-        Assert.assertEquals(inventoryPage.getPdpName(), targetProduct);
-        Assert.assertEquals(inventoryPage.getPdpDescription(), expectedDesc);
-        Assert.assertEquals(inventoryPage.getPdpPrice(), expectedPrice);
-        Assert.assertEquals(inventoryPage.getPdpImageSrc(), expectedImgSrc);
+        assertPdpMatchesExpected(targetProduct, expectedDesc, expectedPrice, expectedImgSrc);
     }
 
     // TC_SD_PLP_005
@@ -89,9 +82,12 @@ public class InventoryTest extends BaseTest {
         String targetProduct = "Sauce Labs Backpack";
         inventoryPage.clickProductName(targetProduct);
 
-        WebElement descElement = driver.findElement(By.className("inventory_details_desc"));
-        Assert.assertTrue(descElement.isDisplayed(), "Product description should be visible on PDP");
-        Assert.assertFalse(descElement.getText().trim().isEmpty(), "Product description text should not be missing");
+        Assert.assertTrue(inventoryPage.isPdpDescriptionDisplayed(),
+                "Product description should be visible on PDP");
+        Assert.assertFalse(inventoryPage.getPdpDescription().isEmpty(),
+                "Product description text should not be missing");
+        Assert.assertFalse(inventoryPage.isPdpDescriptionTruncated(),
+                "Product description should not be truncated on PDP");
     }
 
     // TC_SD_PLP_006
@@ -106,7 +102,7 @@ public class InventoryTest extends BaseTest {
         inventoryPage.clickCartIcon();
         Assert.assertTrue(driver.getCurrentUrl().contains("cart.html"),
                 "User should be navigated to the cart page");
-        Assert.assertTrue(driver.getPageSource().contains(targetProduct),
+        Assert.assertTrue(inventoryPage.isProductInCart(targetProduct),
                 "Selected product should appear in the shopping cart");
     }
 
@@ -135,28 +131,39 @@ public class InventoryTest extends BaseTest {
         Assert.assertTrue(inventoryPage.isCartIconDisplayed());
     }
 
+    // TC_SD_PDP_002 (placeholder slot for priority 9)
+    @Test(priority = 9)
+    public void verifyBackToProductsReturnsToInventory() {
+        inventoryPage.clickProductName("Sauce Labs Backpack");
+        inventoryPage.clickBackToProducts();
+
+        Assert.assertTrue(driver.getCurrentUrl().contains("inventory.html"),
+                "URL should return to inventory page");
+        Assert.assertTrue(inventoryPage.isInventoryDisplayed(),
+                "Inventory items should be displayed after returning from PDP");
+    }
+
     // TC_SD_PDP_003
     @Test(priority = 10)
     public void verifyAllProductsOpenTheirCorrectPdp() {
-
         List<String> productNames = inventoryPage.getProductNames();
 
         for (String productName : productNames) {
-
             String expectedDesc = inventoryPage.getProductDescriptionByName(productName);
             String expectedPrice = inventoryPage.getProductPriceByName(productName);
             String expectedImgSrc = inventoryPage.getProductImageSrcByName(productName);
 
             inventoryPage.clickProductName(productName);
-
-            Assert.assertEquals(inventoryPage.getPdpName(), productName);
-            Assert.assertEquals(inventoryPage.getPdpDescription(), expectedDesc);
-            Assert.assertEquals(inventoryPage.getPdpPrice(), expectedPrice);
-            Assert.assertEquals(inventoryPage.getPdpImageSrc(), expectedImgSrc);
-
+            assertPdpMatchesExpected(productName, expectedDesc, expectedPrice, expectedImgSrc);
             inventoryPage.clickBackToProducts();
         }
     }
 
-
+    private void assertPdpMatchesExpected(String expectedName, String expectedDesc,
+                                          String expectedPrice, String expectedImgSrc) {
+        Assert.assertEquals(inventoryPage.getPdpName(), expectedName);
+        Assert.assertEquals(inventoryPage.getPdpDescription(), expectedDesc);
+        Assert.assertEquals(inventoryPage.getPdpPrice(), expectedPrice);
+        Assert.assertEquals(inventoryPage.getPdpImageSrc(), expectedImgSrc);
+    }
 }

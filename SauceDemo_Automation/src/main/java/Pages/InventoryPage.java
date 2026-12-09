@@ -1,62 +1,70 @@
 package Pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 
 public class InventoryPage {
-    private WebDriver driver;
+    private final WebDriver driver;
+    private final WebDriverWait wait;
 
     public InventoryPage(WebDriver driver) {
         this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
     // Header & Listing Locators
-    private By appLogo = By.className("app_logo");
-    private By menuButton = By.id("react-burger-menu-btn");
-    private By logoutLink = By.id("logout_sidebar_link"); //ADDED BY SAMA
-    private By cartIcon = By.className("shopping_cart_link");
-    private By cartBadge = By.className("shopping_cart_badge");
-    private By pageTitle = By.className("title");
-    private By sortDropdown = By.className("product_sort_container");
-    private By inventoryItems = By.className("inventory_item");
+    private final By appLogo = By.className("app_logo");
+    private final By menuButton = By.id("react-burger-menu-btn");
+    private final By logoutLink = By.id("logout_sidebar_link");
+    private final By cartIcon = By.className("shopping_cart_link");
+    private final By cartBadge = By.className("shopping_cart_badge");
+    private final By pageTitle = By.className("title");
+    private final By sortDropdown = By.className("product_sort_container");
+    private final By inventoryItems = By.className("inventory_item");
+    private final By cartItemNames = By.cssSelector(".cart_list .cart_item .inventory_item_name");
 
     // Item Sub-element Locators
-    private By itemName = By.className("inventory_item_name");
-    private By itemDesc = By.className("inventory_item_desc");
-    private By itemPrice = By.className("inventory_item_price");
-    private By itemImage = By.cssSelector(".inventory_item_img img");
+    private final By itemName = By.className("inventory_item_name");
+    private final By itemDesc = By.className("inventory_item_desc");
+    private final By itemPrice = By.className("inventory_item_price");
+    private final By itemImage = By.cssSelector(".inventory_item_img img");
+    private final By itemActionButton = By.cssSelector(".pricebar button");
 
     // Product Details Page (PDP) Locators
-    private By pdpName = By.className("inventory_details_name");
-    private By pdpDesc = By.className("inventory_details_desc");
-    private By pdpPrice = By.className("inventory_details_price");
-    private By pdpImage = By.className("inventory_details_img");
-    private By pdpAddToCartButton = By.id("add-to-cart");
-    private By backToProductsButton = By.id("back-to-products");
+    private final By pdpName = By.className("inventory_details_name");
+    private final By pdpDesc = By.className("inventory_details_desc");
+    private final By pdpPrice = By.className("inventory_details_price");
+    private final By pdpImage = By.className("inventory_details_img");
+    private final By pdpAddToCartButton = By.id("add-to-cart");
+    private final By backToProductsButton = By.id("back-to-products");
 
     // Header & Listing Checks
     public boolean isAppLogoDisplayed() {
-        return driver.findElement(appLogo).isDisplayed();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(appLogo)).isDisplayed();
     }
 
     public boolean isMenuButtonDisplayed() {
-        return driver.findElement(menuButton).isDisplayed();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(menuButton)).isDisplayed();
     }
 
     public boolean isCartIconDisplayed() {
-        return driver.findElement(cartIcon).isDisplayed();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(cartIcon)).isDisplayed();
     }
 
     public boolean isPageTitleDisplayed() {
-        return driver.findElement(pageTitle).isDisplayed();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(pageTitle)).isDisplayed();
     }
 
     public boolean isSortDropdownDisplayed() {
-        return driver.findElement(sortDropdown).isDisplayed();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(sortDropdown)).isDisplayed();
     }
 
     public boolean isInventoryDisplayed() {
@@ -65,20 +73,28 @@ public class InventoryPage {
     }
 
     public List<WebElement> getInventoryItems() {
+        wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(inventoryItems));
         return driver.findElements(inventoryItems);
     }
 
     public List<String> getProductNames() {
         List<String> names = new ArrayList<>();
-
-        List<WebElement> items = getInventoryItems();
-
-        for (WebElement item : items) {
-            String name = item.findElement(itemName).getText();
-            names.add(name);
+        for (WebElement item : getInventoryItems()) {
+            names.add(item.findElement(itemName).getText().trim());
         }
-
         return names;
+    }
+
+    public String getItemName(WebElement item) {
+        return item.findElement(itemName).getText().trim();
+    }
+
+    public String getItemDescription(WebElement item) {
+        return item.findElement(itemDesc).getText().trim();
+    }
+
+    public String getItemPrice(WebElement item) {
+        return item.findElement(itemPrice).getText().trim();
     }
 
     private WebElement findProductCardByName(String productName) {
@@ -105,68 +121,98 @@ public class InventoryPage {
 
     public void clickProductName(String productName) {
         findProductCardByName(productName).findElement(itemName).click();
+        wait.until(ExpectedConditions.visibilityOfElementLocated(pdpName));
     }
 
     public void clickProductImage(String productName) {
         findProductCardByName(productName).findElement(itemImage).click();
+        wait.until(ExpectedConditions.visibilityOfElementLocated(pdpName));
     }
 
     public void clickAddToCartByName(String productName) {
         WebElement card = findProductCardByName(productName);
-        card.findElement(By.tagName("button")).click();
+        card.findElement(itemActionButton).click();
     }
 
     public void clickBackToProducts() {
-        driver.findElement(backToProductsButton).click();
+        wait.until(ExpectedConditions.elementToBeClickable(backToProductsButton)).click();
+        wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(inventoryItems));
     }
 
     public String getProductButtonTextByName(String productName) {
         WebElement card = findProductCardByName(productName);
-        return card.findElement(By.tagName("button")).getText().trim();
+        return card.findElement(itemActionButton).getText().trim();
     }
 
     public String getCartBadgeCount() {
-        return driver.findElement(cartBadge).getText().trim();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(cartBadge)).getText().trim();
     }
 
     public void clickCartIcon() {
-        driver.findElement(cartIcon).click();
+        wait.until(ExpectedConditions.elementToBeClickable(cartIcon)).click();
+        wait.until(ExpectedConditions.urlContains("cart.html"));
+    }
+
+    public boolean isProductInCart(String productName) {
+        List<WebElement> cartItems = wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(cartItemNames));
+        for (WebElement cartItem : cartItems) {
+            if (cartItem.getText().trim().equals(productName)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public String getPdpName() {
-        return driver.findElement(pdpName).getText().trim();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(pdpName)).getText().trim();
     }
 
     public String getPdpDescription() {
-        return driver.findElement(pdpDesc).getText().trim();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(pdpDesc)).getText().trim();
     }
 
     public String getPdpPrice() {
-        return driver.findElement(pdpPrice).getText().trim();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(pdpPrice)).getText().trim();
     }
 
     public String getPdpImageSrc() {
-        return driver.findElement(pdpImage).getAttribute("src");
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(pdpImage)).getAttribute("src");
+    }
+
+    public boolean isPdpDescriptionDisplayed() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(pdpDesc)).isDisplayed();
+    }
+
+    public boolean isPdpDescriptionTruncated() {
+        WebElement descEl = wait.until(ExpectedConditions.visibilityOfElementLocated(pdpDesc));
+        if (!(driver instanceof JavascriptExecutor js)) {
+            return false;
+        }
+        Boolean clipped = (Boolean) js.executeScript(
+                "var el = arguments[0];" +
+                        "return el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1;",
+                descEl
+        );
+        return Boolean.TRUE.equals(clipped);
     }
 
     public boolean isPdpImageDisplayed() {
-        return driver.findElement(pdpImage).isDisplayed();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(pdpImage)).isDisplayed();
     }
 
     public boolean isPdpAddToCartButtonDisplayed() {
-        return driver.findElement(pdpAddToCartButton).isDisplayed();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(pdpAddToCartButton)).isDisplayed();
     }
 
     public boolean isBackToProductsButtonDisplayed() {
-        return driver.findElement(backToProductsButton).isDisplayed();
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(backToProductsButton)).isDisplayed();
     }
 
-
     public void clickMenuButton() {
-        driver.findElement(menuButton).click(); //added by SAMA
+        wait.until(ExpectedConditions.elementToBeClickable(menuButton)).click();
     }
 
     public void clickLogout() {
-        driver.findElement(logoutLink).click(); //added by SAMA
+        wait.until(ExpectedConditions.elementToBeClickable(logoutLink)).click();
     }
 }
